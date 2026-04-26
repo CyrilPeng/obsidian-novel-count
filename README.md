@@ -1,6 +1,6 @@
 # Obsidian Novel Count
 
-一款专为网文作者设计的 Obsidian 字数统计插件，融合了 [Better Word Count](https://github.com/lukeleppan/better-word-count) 和 [Novel Word Count](https://github.com/isaaclyman/novel-word-count) 两款插件的优点，并新增了**网文字数**统计功能。
+一款专为网文作者设计的 Obsidian 字数统计插件，优化了**网文字数**统计功能，预览字数与阅文“作家助手”中的字数统计保持一致。
 
 ## 核心特性
 
@@ -126,12 +126,11 @@ api.getDailyNovelChars();               // 今日网文字数增量
 
 ## 安装
 
-### 手动安装
+### 从 Release 下载（推荐）
 
-1. 下载最新 release 中的 `main.js`、`manifest.json`、`styles.css`
-2. 在你的 Obsidian 仓库中创建目录 `.obsidian/plugins/obsidian-novel-count/`
-3. 将三个文件放入该目录
-4. 重启 Obsidian，在 设置 → 第三方插件 中启用 Novel Count
+1. 前往 [Releases](../../releases) 页面，下载最新版本的 `obsidian-novel-count.zip`
+2. 解压到你的 Obsidian 仓库的 `.obsidian/plugins/` 目录下（解压后应为 `.obsidian/plugins/obsidian-novel-count/` 文件夹，内含 `main.js`、`manifest.json`、`styles.css`）
+3. 重启 Obsidian，在 设置 → 第三方插件 中启用 Novel Count
 
 ### 从源码构建
 
@@ -143,6 +142,25 @@ npm run build
 ```
 
 构建产物为 `main.js`，与 `manifest.json` 和 `styles.css` 一起复制到插件目录即可。
+
+## 发版
+
+项目使用 GitHub Actions 自动构建发版。推送 tag 后会自动创建 Release 并上传构建产物。
+
+```bash
+# 1. 更新版本号（自动同步 package.json、manifest.json、versions.json）
+npm version patch   # 0.1.0 → 0.1.1（小修复）
+npm version minor   # 0.1.1 → 0.2.0（新功能）
+npm version major   # 0.2.0 → 1.0.0（重大版本）
+
+# 2. 推送代码和 tag 到远程仓库
+git push origin master --tags
+```
+
+GitHub Actions 会自动：
+- 安装依赖并构建
+- 打包 `obsidian-novel-count.zip`（包含 `main.js`、`manifest.json`、`styles.css`）
+- 创建 GitHub Release 并上传 zip 和三个单独文件
 
 ## 命令
 
